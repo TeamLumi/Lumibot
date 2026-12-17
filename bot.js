@@ -72,7 +72,7 @@ const client = new Client({
 		GatewayIntentBits.GuildMessages,
 		GatewayIntentBits.MessageContent,
 	],
-	partials: [Partials.Channel],
+	partials: [Partials.Channel, Partials.Message],
 });
 
 // Uses Mongoose to initialise the mongodb connection.

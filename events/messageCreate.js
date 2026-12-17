@@ -2,12 +2,8 @@
 
 const { Collection, ChannelType } = require("discord.js");
 const { prefix, owner } = require("../config.json");
-const {
-	containsSpam,
-	handleSpam,
-	handleChannelBurstSpam,
-} = require("./spamUtils.js");
-const { containsEmulator, handleEmulator } = require("./emulatorUtils.js");
+const { handleChannelBurstSpam } = require("./spamUtils.js");
+const { moderateMessage } = require("../helpers/moderateMessage.js");
 
 // Prefix regex, we will use to match in mention prefix.
 
@@ -34,19 +30,7 @@ module.exports = {
 			return;
 		}
 
-		// Anti-spam checks
-		const isSpam = await containsSpam(message);
-
-		if (isSpam) {
-			return handleSpam(message);
-		}
-
-        // Anti-emulator checks
-		const isEmulator = await containsEmulator(message);
-
-		if (isEmulator) {
-			return handleEmulator(message);
-		}
+		if (await moderateMessage(message)) return;
 
 		// Checks if the bot is mentioned in the message all alone and triggers onMention trigger.
 		// We can change the behavior as per your liking at ./messages/onMention.js
